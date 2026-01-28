@@ -1,0 +1,84 @@
+<!--JavaScript
+
+    Javascript é uma linguagem de 
+    programação que trabalha principalmente 
+    o comportamento de páginas web, 
+    deixando páginas e apps interativos.
+-->
+
+
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 13 - Funções</title>
+
+</head>
+<body>
+    <!-- Exemplo 1: Evento click -->
+    <button id="btnOi">Exibir mensagem</button>
+    <p id="saida"></p>
+
+    <!-- Exemplo 2: Evento mouseover -->
+    <div id="boxMouse" style="width: 200px; height: 100px; background-color: lightblue; margin-top: 20px;">
+        Passe o mouse aqui
+    </div>
+    <p id="mensagemMouse"></p>
+
+    <!-- Exemplo 3: Evento keydown -->
+    <input type="text" id="inputTeclado" placeholder="Digite algo aqui" style="margin-top: 20px;">
+    <p id="mensagemTeclado"></p>
+
+<script>
+
+    function dizerOi(){
+       document.getElementById("saida").textContent = "Oi"
+    }
+
+function soma(a, b){
+    const soma = a + b
+    console.log(soma)
+} //função tradicional
+
+soma(10, 20)
+
+const dobro = (n) => n * 2 //função de seta
+
+// ========== EXEMPLO 1: Evento CLICK ==========
+// Função que altera o texto no parágrafo quando o botão é clicado
+document.getElementById("btnOi").addEventListener("click", dizerOi)
+
+// ========== EXEMPLO 2: Evento MOUSEOVER ==========
+// Função que muda a cor de fundo quando o mouse passa por cima
+function mudarCorAoPassarMouse(){
+    document.getElementById("boxMouse").style.backgroundColor = "lightcoral"
+    document.getElementById("mensagemMouse").textContent = "Mouse passou por cima!"
+}
+
+// Função que volta à cor original quando o mouse sai
+function voltarCorOriginal(){
+    document.getElementById("boxMouse").style.backgroundColor = "lightblue"
+    document.getElementById("mensagemMouse").textContent = ""
+}
+
+// Adiciona listeners para mouseover e mouseout
+document.getElementById("boxMouse").addEventListener("mouseover", mudarCorAoPassarMouse)
+document.getElementById("boxMouse").addEventListener("mouseout", voltarCorOriginal)
+
+// ========== EXEMPLO 3: Evento KEYDOWN ==========
+// Função que exibe a tecla pressionada no input
+function exibirTeclaPressionada(evento){
+    const tecla = evento.key // Pega o caractere da tecla pressionada
+    document.getElementById("mensagemTeclado").textContent = `Você pressionou: ${tecla}`
+}
+
+// Adiciona listener para keydown no input
+document.getElementById("inputTeclado").addEventListener("keydown", exibirTeclaPressionada)
+
+
+
+</script>
+    
+</body>
+</html>

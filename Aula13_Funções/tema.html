@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tema da página</title>
+
+    <style>
+        body{
+            font-family: Arial,sans-serif;
+            transition: 0.2s;
+            background: #f2f2f2;
+            color: #111;
+        }
+        /* Tema claro */
+        .tema-escuro{
+            background-color: #111;
+            color: #f2f2f2;
+        }
+        .tema-escuro button{
+            background-color: #222;
+            color: #f2f2f2;
+            border: 1px solid #555;
+        }
+        button{
+            padding: 10px 14px;
+            cursor: pointer;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <button id="btnTema">Alternar tema</button>
+
+    <h1>Minha página</h1>
+    <p>Texto de exemplo para ver as cores mudando</p>
+
+    <script>
+        const btnTema = document.getElementById("btnTema")
+        btnTema.addEventListener("click", () => {
+            document.body.classList.toggle("tema-escuro")
+        })
+
+    </script>
+
+</body>
+</html>

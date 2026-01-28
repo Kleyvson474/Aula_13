@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manipulação de estilos</title>
+    <style>
+        .destaque{
+            background-color: gold;
+            padding: 8px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <p id="texto"> Meu Texto</p>
+    <button id="btnAdd"> Adicionar destaque</button>
+    <button id="btnRemove"> Remover destaque</button>
+    <button id="btnToggle"> Toggle destaque</button>
+
+    <script>
+        const texto = document.getElementById("texto")
+
+        texto.style.color = "blue" // altera a cor do texto para azul
+            texto.style.fontSize = "20px" // altera o tamanho da fonte para 20px
+            texto.style.display = "inline-block" // altera o display para inline-block
+
+        document.getElementById("btnAdd").addEventListener("click",() =>{
+            texto.classList.add("destaque")
+        })
+
+        document.getElementById("btnRemove").addEventListener("click",() =>{
+            texto.classList.remove("destaque")
+        })
+
+            document.getElementById("btnToggle").addEventListener("click",() =>{
+            texto.classList.toggle("destaque")
+        })
+        
+    
+
+
+    </script>
+    
+</body>
+</html>
